@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-ink-950: #14171f;
+  --color-ink-900: #1e2230;
+  --color-ink-800: #2e3346;
+  --color-paper: #edebe3;
+  --color-paper-muted: #9a9cad;
+  --color-thread: #e0a438;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+}
