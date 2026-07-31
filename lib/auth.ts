@@ -4,6 +4,7 @@ import { connectDB } from "./db";
 import User from "@/models/User";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  trustHost: true,
   providers: [Google],
   callbacks: {
     async signIn({ user }) {
