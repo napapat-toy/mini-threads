@@ -1,5 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import LikeButton from "./LikeButton";
+import PostMenu from "./PostMenu";
+import EditPostForm from "./EditPostForm";
 
 interface PostCardProps {
   post: {
@@ -30,6 +35,8 @@ function timeAgo(date: string) {
 }
 
 export default function PostCard({ post, currentUserId, isLast }: PostCardProps) {
+  const [isEditing, setIsEditing] = useState(false);
+  const isOwner = currentUserId === post.author._id;
 
   return (
     <div className="relative flex gap-4 px-4">
@@ -48,19 +55,38 @@ export default function PostCard({ post, currentUserId, isLast }: PostCardProps)
       </div>
 
       <div className="flex-1 pb-6">
-        <div className="flex items-baseline gap-2">
-          <Link href={`/profile/${post.author.username}`} className="font-display text-[15px] font-medium text-paper hover:underline">
-            {post.author.name}
-          </Link>
-          <span className="font-mono text-xs text-paper-muted">@{post.author.username}</span>
-          <span className="font-mono text-xs text-paper-muted">· {timeAgo(post.createdAt)}</span>
+        <div className="flex items-baseline justify-between gap-2">
+          <div className="flex items-baseline gap-2">
+            <Link
+              href={`/profile/${post.author.username}`}
+              className="font-display text-[15px] font-medium text-paper hover:underline"
+            >
+              {post.author.name}
+            </Link>
+            <span className="font-mono text-xs text-paper-muted">@{post.author.username}</span>
+            <span className="font-mono text-xs text-paper-muted">· {timeAgo(post.createdAt)}</span>
+          </div>
+
+          {/* เมนูโชว์เฉพาะโพสต์ของตัวเองเท่านั้น */}
+          {isOwner && !isEditing && (
+            <PostMenu postId={post._id} onEditClick={() => setIsEditing(true)} />
+          )}
         </div>
 
-        <Link href={`/post/${post._id}`}>
-          <p className="mt-1 whitespace-pre-wrap text-[15px] leading-relaxed text-paper">
-            {post.content}
-          </p>
-        </Link>
+        {isEditing ? (
+          <EditPostForm
+            postId={post._id}
+            initialContent={post.content}
+            onCancel={() => setIsEditing(false)}
+            onSuccess={() => setIsEditing(false)}
+          />
+        ) : (
+          <Link href={`/post/${post._id}`}>
+            <p className="mt-1 whitespace-pre-wrap text-[15px] leading-relaxed text-paper">
+              {post.content}
+            </p>
+          </Link>
+        )}
 
         <div className="mt-3 flex items-center gap-5">
           <LikeButton postId={post._id} likes={post.likes} currentUserId={currentUserId} />

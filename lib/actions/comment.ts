@@ -56,6 +56,7 @@ export async function getPostById(postId: string) {
   return {
     ...post,
     _id: post._id.toString(),
+    likes: post.likes.map((id: any) => id.toString()), // ← เพิ่มบรรทัดนี้ถ้ายังไม่มี
     author: { ...post.author, _id: post.author._id.toString() },
   };
 }

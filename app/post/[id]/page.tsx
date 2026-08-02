@@ -1,16 +1,9 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { getPostById, getPostComments } from "@/lib/actions/comment";
+import PostCard from "@/components/post/PostCard";
 import CommentForm from "@/components/post/CommentForm";
-import Link from "next/link";
-
-function timeAgo(date: string) {
-  const seconds = Math.floor((Date.now() - new Date(date).getTime()) / 1000);
-  if (seconds < 60) return "เมื่อสักครู่";
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes} นาทีที่แล้ว`;
-  return `${Math.floor(minutes / 60)} ชม.ที่แล้ว`;
-}
 
 export default async function PostDetailPage({
   params,
@@ -32,14 +25,8 @@ export default async function PostDetailPage({
         </Link>
       </header>
 
-      <div className="border-b border-ink-800 px-4 py-4">
-        <div className="flex items-center gap-2">
-          <span className="font-display font-medium text-paper">{post.author.name}</span>
-          <span className="font-mono text-xs text-paper-muted">@{post.author.username}</span>
-        </div>
-        <p className="mt-2 whitespace-pre-wrap text-[15px] text-paper">{post.content}</p>
-        <p className="mt-2 font-mono text-xs text-paper-muted">{timeAgo(post.createdAt)}</p>
-      </div>
+      {/* ใช้ PostCard ตัวเดิม แทนโค้ดแยกที่เคยเขียนไว้ */}
+      <PostCard post={post} currentUserId={session?.user?.id} isLast />
 
       {session?.user && <CommentForm postId={post._id} />}
 
